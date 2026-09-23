@@ -3,21 +3,21 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 val githubRepo = "jakobkmar/KSpigot"
 
 group = "net.axay"
-version = "1.21.10"
+version = "26.2"
 
 description = "A Kotlin API for Minecraft plugins using the Spigot or Paper toolchain"
 
 plugins {
-    kotlin("jvm") version "2.2.21"
-    kotlin("plugin.serialization") version "2.2.21"
+    kotlin("jvm") version "2.4.20"
+    kotlin("plugin.serialization") version "2.4.20"
 
     `java-library`
     `maven-publish`
     signing
 
-    id("org.jetbrains.dokka") version "2.0.0"
+    id("org.jetbrains.dokka") version "2.2.0"
 
-    id("io.papermc.paperweight.userdev") version "2.0.0-beta.19"
+    id("io.papermc.paperweight.userdev") version "2.0.0-beta.23"
 }
 
 repositories {
@@ -25,7 +25,7 @@ repositories {
 }
 
 dependencies {
-    paperweight.paperDevBundle("1.21.10-R0.1-SNAPSHOT")
+    paperweight.paperDevBundle("26.2.build.126-stable")
 
     api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
     api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
@@ -34,18 +34,20 @@ dependencies {
 
 kotlin {
     compilerOptions {
-        jvmTarget = JvmTarget.JVM_21
+        jvmTarget = JvmTarget.JVM_25
+    }
+}
+
+dokka {
+    dokkaPublications.html {
+        outputDirectory.set(projectDir.resolve("docs"))
     }
 }
 
 tasks {
     withType<JavaCompile> {
         options.encoding = "UTF-8"
-        options.release.set(21)
-    }
-
-    dokkaHtml.configure {
-        outputDirectory.set(projectDir.resolve("docs"))
+        options.release.set(25)
     }
 }
 
@@ -55,6 +57,9 @@ java {
 }
 
 signing {
+    // signatures are only mandatory when publishing to the remote repository,
+    // this keeps `publishToMavenLocal` working without a configured GPG key
+    setRequired { gradle.taskGraph.hasTask("$path:publishKSpigotPublicationToOssrhRepository") }
     sign(publishing.publications)
 }
 

@@ -43,7 +43,7 @@ class LiteralTextBuilder(val internalText: Component) {
      */
     var color: TextColor? = null
 
-    var clickEvent: ClickEvent? = null
+    var clickEvent: ClickEvent<*>? = null
     var hoverEvent: HoverEvent<*>? = null
 
     var siblingText = empty()

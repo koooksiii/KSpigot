@@ -4,11 +4,11 @@ An example for a Gradle build script of a project using KSpigot would be:
 
 `build.gradle.kts`
 ```kotlin
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    kotlin("jvm") version "1.7.0"
-    id("io.papermc.paperweight.userdev") version "1.3.6"
+    kotlin("jvm") version "2.4.20"
+    id("io.papermc.paperweight.userdev") version "2.0.0-beta.23"
 }
 
 group = "your.group"
@@ -19,20 +19,20 @@ repositories {
 }
 
 dependencies {
-    paperDevBundle("1.19-R0.1-SNAPSHOT")
-    implementation("net.axay:kspigot:1.19.0")
+    paperweight.paperDevBundle("26.2.build.126-stable")
+    implementation("net.axay:kspigot:26.2")
 }
 
 tasks {
-    build {
-        dependsOn(reobfJar)
-    }
     compileJava {
         options.encoding = "UTF-8"
-        options.release.set(17)
+        options.release.set(25)
     }
-    compileKotlin {
-        kotlinOptions.jvmTarget = "17"
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = JvmTarget.JVM_25
     }
 }
 ```
@@ -44,7 +44,7 @@ rootProject.name = "projectname"
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        maven("https://papermc.io/repo/repository/maven-public/")
+        maven("https://repo.papermc.io/repository/maven-public/")
     }
 }
 ```
