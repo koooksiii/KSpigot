@@ -19,8 +19,8 @@ repositories {
 }
 
 dependencies {
-    paperweight.paperDevBundle("26.2.build.126-stable")
-    implementation("net.axay:kspigot:26.2")
+    paperweight.paperDevBundle("26.3.build.49-alpha")
+    implementation("net.axay:kspigot:26.3")
 }
 
 tasks {
